@@ -101,11 +101,16 @@ async def add_title_column_if_needed() -> dict:
 
 
 async def run_migration_if_needed() -> dict:
-    if not await needs_migration():
+    """
+    Import any stores from config_stores.toml that are missing in the DB.
+    Runs on startup so newly added TOML stores appear without a manual DB reset.
+    """
+    toml_path = Path("config_stores.toml")
+    if not toml_path.exists():
         return {
             "imported": 0,
             "skipped": 0,
-            "error": "No migration needed",
+            "error": "config_stores.toml not found",
         }
 
     result = await migrate_from_toml()
