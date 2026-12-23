@@ -27,10 +27,15 @@
                 <select id="resources-sort">
                     <option value="date">Data</option>
                     <option value="alpha">A–Z</option>
-                    <option value="done">Completati</option>
-                    <option value="undone">Non completati</option>
                 </select>
             </label>
+            <fieldset class="files-status-filter">
+                <legend>Stato</legend>
+                <div class="files-status-toggle" role="group" aria-label="Filtra file per stato">
+                    <button type="button" data-status-filter="done" aria-pressed="false">Completati</button>
+                    <button type="button" data-status-filter="undone" aria-pressed="false">Non completati</button>
+                </div>
+            </fieldset>
         </div>
         <ul id="resources-list">
             <li>Loading...</li>

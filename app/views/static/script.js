@@ -266,6 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedFile = null;
     let resourceFiles = [];
+    let resourceStatusFilter = null;
 
     function isDoneFilename(filename) {
         return filename.toLowerCase().includes('__done__');
@@ -315,18 +316,16 @@ document.addEventListener("DOMContentLoaded", function () {
         const searchTerm = resourcesSearch ? resourcesSearch.value.trim().toLocaleLowerCase() : "";
         const entries = resourceFiles.filter(file =>
             file.filename.toLocaleLowerCase().includes(searchTerm)
+            && (!resourceStatusFilter
+                || isDoneFilename(file.filename) === (resourceStatusFilter === "done"))
         );
         if (entries.length === 0) {
-            list.innerHTML = "<li>No files match your search.</li>";
+            list.innerHTML = "<li>No files match your search or status filter.</li>";
             return;
         }
         entries.sort((a, b) => {
             if (sort === "alpha") {
                 return a.filename.localeCompare(b.filename, undefined, { sensitivity: "base" });
-            }
-            if (sort === "done" || sort === "undone") {
-                const doneOrder = Number(isDoneFilename(a.filename)) - Number(isDoneFilename(b.filename));
-                if (doneOrder !== 0) return sort === "done" ? -doneOrder : doneOrder;
             }
             return (Number(b.uploaded_at) || 0) - (Number(a.uploaded_at) || 0)
                 || a.filename.localeCompare(b.filename, undefined, { sensitivity: "base" });
@@ -1175,6 +1174,20 @@ function addSyncButtonToListItem(filename) {
     if (resourcesSearch) {
         resourcesSearch.addEventListener("input", () => renderFileList());
     }
+
+    document.querySelectorAll("[data-status-filter]").forEach(button => {
+        button.addEventListener("click", () => {
+            const selectedFilter = button.dataset.statusFilter;
+            resourceStatusFilter = resourceStatusFilter === selectedFilter ? null : selectedFilter;
+            document.querySelectorAll("[data-status-filter]").forEach(filterButton => {
+                filterButton.setAttribute(
+                    "aria-pressed",
+                    String(filterButton.dataset.statusFilter === resourceStatusFilter)
+                );
+            });
+            renderFileList();
+        });
+    });
 
     if (fileModal) {
         fileModal.addEventListener("click", (event) => {
