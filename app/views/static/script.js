@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const responseBox = document.getElementById("check-results");
     const resultsSection = document.getElementById("results");
     const list = document.getElementById("resources-list");
+    const resourcesSearch = document.getElementById("resources-search");
     const resourcesSort = document.getElementById("resources-sort");
     const syncConfig = document.getElementById("sync-config");
     const fileModal = document.getElementById("file-modal");
@@ -264,6 +265,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     let selectedFile = null;
+    let resourceFiles = [];
 
     function isDoneFilename(filename) {
         return filename.toLowerCase().includes('__done__');
@@ -300,14 +302,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Render file list with check buttons (no sync buttons initially)
     function renderFileList(files) {
-        if (!Array.isArray(files) || files.length === 0) {
+        if (Array.isArray(files)) {
+            resourceFiles = files.map(file => typeof file === "string"
+                ? { filename: file, uploaded_at: 0 }
+                : file);
+        }
+        if (resourceFiles.length === 0) {
             list.innerHTML = "<li>No files found.</li>";
             return;
         }
         const sort = resourcesSort ? resourcesSort.value : "date";
-        const entries = files.map(file => typeof file === "string"
-            ? { filename: file, uploaded_at: 0 }
-            : file);
+        const searchTerm = resourcesSearch ? resourcesSearch.value.trim().toLocaleLowerCase() : "";
+        const entries = resourceFiles.filter(file =>
+            file.filename.toLocaleLowerCase().includes(searchTerm)
+        );
+        if (entries.length === 0) {
+            list.innerHTML = "<li>No files match your search.</li>";
+            return;
+        }
         entries.sort((a, b) => {
             if (sort === "alpha") {
                 return a.filename.localeCompare(b.filename, undefined, { sensitivity: "base" });
@@ -323,9 +335,9 @@ document.addEventListener("DOMContentLoaded", function () {
             const f = filename;
             const done = isDoneFilename(f);
             return `<li class="file-row ${done ? 'file-row-done' : ''}" data-filename="${encodeURIComponent(f)}">
-                ${done ? '<span class="file-done-badge">DONE</span>' : ''}
                 <div class="file-label-wrap">
-                    <span>${f}</span>
+                    ${done ? '<span class="file-done-badge">DONE</span>' : ''}
+                    <span class="file-name">${f}</span>
                 </div>
                 <div class="file-actions">
                     <button class="check-btn" data-filename="${encodeURIComponent(f)}">Select & Check</button>
@@ -1158,6 +1170,10 @@ function addSyncButtonToListItem(filename) {
 
     if (resourcesSort) {
         resourcesSort.addEventListener("change", loadFiles);
+    }
+
+    if (resourcesSearch) {
+        resourcesSearch.addEventListener("input", () => renderFileList());
     }
 
     if (fileModal) {

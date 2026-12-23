@@ -13,22 +13,30 @@
     </form>
 </div>
 
-<div class="card" id="files-section" style="{% if not current_store %}display: none;{% endif %}">
-    <div class="logs-toolbar">
+<details class="card files-accordion" id="files-section" open style="{% if not current_store %}display: none;{% endif %}">
+    <summary class="files-accordion__summary">
         <h2>Uploaded Files</h2>
-        <label for="resources-sort">Ordine:
-            <select id="resources-sort">
-                <option value="date">Data</option>
-                <option value="alpha">A–Z</option>
-                <option value="done">Completati</option>
-                <option value="undone">Non completati</option>
-            </select>
-        </label>
+        <span class="files-accordion__indicator" aria-hidden="true"></span>
+    </summary>
+    <div class="files-accordion__content">
+        <div class="files-toolbar">
+            <label for="resources-search">Cerca file
+                <input id="resources-search" type="search" placeholder="Cerca per nome file">
+            </label>
+            <label for="resources-sort">Ordine
+                <select id="resources-sort">
+                    <option value="date">Data</option>
+                    <option value="alpha">A–Z</option>
+                    <option value="done">Completati</option>
+                    <option value="undone">Non completati</option>
+                </select>
+            </label>
+        </div>
+        <ul id="resources-list">
+            <li>Loading...</li>
+        </ul>
     </div>
-    <ul id="resources-list">
-        <li>Loading...</li>
-    </ul>
-</div>
+</details>
 
 <div class="card" id="results" tabindex="-1" style="{% if not current_store %}display: none;{% endif %}">
     <h2>Results &amp; Errors</h2>

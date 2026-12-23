@@ -435,6 +435,251 @@ body .card #resources-list li .file-actions {
     gap: 1rem;
 }
 
+.files-accordion {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(145deg, #252b2f, #202427);
+    border-radius: 1.2rem;
+    box-shadow: 0 1.2rem 3.2rem rgba(0, 0, 0, 0.2);
+}
+
+.files-accordion__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 6.8rem;
+    padding: 1.8rem 2.2rem;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 160ms ease;
+}
+
+.files-accordion__summary:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.files-accordion__summary::-webkit-details-marker {
+    display: none;
+}
+
+.files-accordion__summary h2 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: 1.8rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.files-accordion__indicator {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text-secondary);
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.files-accordion__indicator::before {
+    content: "";
+    width: 0.8rem;
+    height: 0.8rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.2rem) rotate(45deg);
+}
+
+.files-accordion[open] .files-accordion__indicator::before {
+    transform: translateY(0.2rem) rotate(225deg);
+}
+
+.files-accordion__content {
+    padding: 0 2.2rem 2.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: transparent;
+    box-shadow: none;
+}
+
+.files-toolbar {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    padding: 1.8rem 0 0.4rem;
+    background: transparent;
+    box-shadow: none;
+}
+
+.files-toolbar label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.files-toolbar label:first-child {
+    flex: 1 1 28rem;
+}
+
+.files-toolbar input,
+.files-toolbar select {
+    min-width: 22rem;
+    min-height: 4.4rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.8rem;
+    outline: none;
+    background: rgba(15, 18, 19, 0.58);
+    color: var(--color-text-primary);
+    font: 400 1.35rem var(--font-main);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.files-toolbar input::placeholder {
+    color: #788187;
+}
+
+.files-toolbar input:focus,
+.files-toolbar select:focus {
+    border-color: rgba(var(--color-primary-rgb), 0.8);
+    background: rgba(15, 18, 19, 0.82);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.14);
+}
+
+#resources-list {
+    margin-top: 1.2rem;
+}
+
+#resources-list li.file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    min-height: 6.8rem;
+    margin-bottom: 0.8rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.025);
+    box-shadow: none;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+#resources-list li.file-row:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.045);
+}
+
+#resources-list li.file-row-done {
+    border-color: rgba(var(--color-primary-rgb), 0.22);
+}
+
+.file-label-wrap,
+.file-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.file-label-wrap {
+    flex: 1 1 auto;
+}
+
+.file-name {
+    overflow-wrap: anywhere;
+    color: #e7ecee;
+    font-size: 1.35rem;
+    font-weight: 550;
+    line-height: 1.5;
+}
+
+.file-done-badge {
+    position: static;
+    flex: 0 0 auto;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid rgba(var(--color-primary-rgb), 0.28);
+    background: rgba(var(--color-primary-rgb), 0.13);
+    color: #78e6a1;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+}
+
+#resources-list li .file-actions {
+    flex: 0 0 auto;
+    gap: 0.6rem;
+}
+
+#resources-list li .file-actions button {
+    min-height: 3.5rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e5e9eb;
+    font-size: 1.15rem;
+    font-weight: 600;
+    box-shadow: none;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+#resources-list li .file-actions button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(var(--color-primary-rgb), 0.42);
+    background: rgba(var(--color-primary-rgb), 0.13);
+}
+
+#resources-list li .file-actions .check-btn {
+    border-color: rgba(var(--color-primary-rgb), 0.35);
+    background: rgba(var(--color-primary-rgb), 0.14);
+    color: #8be8ad;
+}
+
+#resources-list li .file-actions .del-btn {
+    color: #f0a3a0;
+}
+
+@media (max-width: 760px) {
+    .files-accordion__summary {
+        min-height: 6rem;
+        padding: 1.5rem;
+    }
+
+    .files-accordion__content {
+        padding: 0 1.5rem 1.5rem;
+    }
+
+    .files-toolbar,
+    .files-toolbar label,
+    .files-toolbar input,
+    .files-toolbar select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #resources-list li.file-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #resources-list li .file-actions {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+}
+
 .logs-toolbar {
     display: flex;
     align-items: center;
