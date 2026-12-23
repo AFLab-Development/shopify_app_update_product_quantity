@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const responseBox = document.getElementById("check-results");
     const resultsSection = document.getElementById("results");
     const list = document.getElementById("resources-list");
+    const resourcesSort = document.getElementById("resources-sort");
     const syncConfig = document.getElementById("sync-config");
     const fileModal = document.getElementById("file-modal");
     const fileModalTitle = document.getElementById("file-modal-title");
@@ -303,7 +304,23 @@ document.addEventListener("DOMContentLoaded", function () {
             list.innerHTML = "<li>No files found.</li>";
             return;
         }
-        list.innerHTML = files.map(f => {
+        const sort = resourcesSort ? resourcesSort.value : "date";
+        const entries = files.map(file => typeof file === "string"
+            ? { filename: file, uploaded_at: 0 }
+            : file);
+        entries.sort((a, b) => {
+            if (sort === "alpha") {
+                return a.filename.localeCompare(b.filename, undefined, { sensitivity: "base" });
+            }
+            if (sort === "done" || sort === "undone") {
+                const doneOrder = Number(isDoneFilename(a.filename)) - Number(isDoneFilename(b.filename));
+                if (doneOrder !== 0) return sort === "done" ? -doneOrder : doneOrder;
+            }
+            return (Number(b.uploaded_at) || 0) - (Number(a.uploaded_at) || 0)
+                || a.filename.localeCompare(b.filename, undefined, { sensitivity: "base" });
+        });
+        list.innerHTML = entries.map(({ filename }) => {
+            const f = filename;
             const done = isDoneFilename(f);
             return `<li class="file-row ${done ? 'file-row-done' : ''}" data-filename="${encodeURIComponent(f)}">
                 ${done ? '<span class="file-done-badge">DONE</span>' : ''}
@@ -1126,7 +1143,8 @@ function addSyncButtonToListItem(filename) {
         }
 
         try {
-            const res = await fetch("/api/v1/resources");
+            const sort = resourcesSort ? resourcesSort.value : "date";
+            const res = await fetch(`/api/v1/resources?sort=${encodeURIComponent(sort)}&details=1`);
             if (res.ok) {
                 const files = await res.json();
                 renderFileList(files);
@@ -1136,6 +1154,10 @@ function addSyncButtonToListItem(filename) {
         } catch {
             list.innerHTML = "<li>Error loading files.</li>";
         }
+    }
+
+    if (resourcesSort) {
+        resourcesSort.addEventListener("change", loadFiles);
     }
 
     if (fileModal) {

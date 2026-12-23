@@ -14,7 +14,17 @@
 </div>
 
 <div class="card" id="files-section" style="{% if not current_store %}display: none;{% endif %}">
-    <h2>Uploaded Files</h2>
+    <div class="logs-toolbar">
+        <h2>Uploaded Files</h2>
+        <label for="resources-sort">Ordine:
+            <select id="resources-sort">
+                <option value="date">Data</option>
+                <option value="alpha">A–Z</option>
+                <option value="done">Completati</option>
+                <option value="undone">Non completati</option>
+            </select>
+        </label>
+    </div>
     <ul id="resources-list">
         <li>Loading...</li>
     </ul>

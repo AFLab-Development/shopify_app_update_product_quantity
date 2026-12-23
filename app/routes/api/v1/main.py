@@ -573,7 +573,11 @@ async def list_sale_channels(request: Request):
 
 
 @router.get("/resources")
-async def list_resources(request: Request):
+async def list_resources(
+    request: Request,
+    sort: str = Query("date"),
+    details: bool = Query(False),
+):
     store_name = get_current_store_name(request)
     if not store_name:
         raise HTTPException(status_code=400, detail="No store selected. Please select a store.")
@@ -581,9 +585,34 @@ async def list_resources(request: Request):
     try:
         files = os.listdir(resources_dir)
         files = [f for f in files if not f.startswith('.')]
-        files = sorted(files, key=lambda f: (_is_done_file(f), f.lower()))
+        if sort == "alpha":
+            files.sort(key=str.lower)
+        elif sort in {"done", "undone"}:
+            done_first = sort == "done"
+            files.sort(
+                key=lambda f: (
+                    _is_done_file(f) != done_first,
+                    -os.path.getmtime(os.path.join(resources_dir, f)),
+                    f.lower(),
+                )
+            )
+        else:
+            files.sort(
+                key=lambda f: (
+                    -os.path.getmtime(os.path.join(resources_dir, f)),
+                    f.lower(),
+                )
+            )
     except FileNotFoundError:
         files = []
+    if details:
+        files = [
+            {
+                "filename": filename,
+                "uploaded_at": os.path.getmtime(os.path.join(resources_dir, filename)),
+            }
+            for filename in files
+        ]
     return JSONResponse(files)
 
 
